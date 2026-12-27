@@ -1,0 +1,453 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f6f5f0;
+    color: #111827;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Crisp custom scrollbars for terminal logs */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #efede6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7c4b8;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+
+/* Scrollable compact container for Latest Scanned Robinhood Pairs */
+.max-h-\[240px\],
+.pairs-scroll-box {
+  max-height: 220px;
+  overflow-y: auto;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+}
+
+.pairs-scroll-box thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Rich interactive chart helpers */
+.rich-chart-wrap {
+  position: relative;
+  user-select: none;
+}
+
+.chart-tab-btn {
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid #d4d4d8;
+  background: #ffffff;
+  color: #52525b;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.chart-tab-btn:hover {
+  background: #f4f4f5;
+  color: #18181b;
+}
+
+.chart-tab-btn.active {
+  background: #18181b;
+  color: #ffffff;
+  border-color: #18181b;
+}
+
+.chart-period-btn {
+  padding: 1px 5px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid #d4d4d8;
+  background: #ffffff;
+  color: #71717a;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.chart-period-btn:hover {
+  background: #f4f4f5;
+  color: #18181b;
+}
+
+.chart-period-btn.active {
+  background: #18181b;
+  color: #34d399;
+  border-color: #18181b;
+}
+
+/* ==========================================================================
+   INSTITUTIONAL DARK TERMINAL THEME (html.dark)
+   ========================================================================== */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0b0e14 !important;
+  color: #e2e8f0 !important;
+}
+
+/* Page canvas & surface layers */
+html.dark .bg-\[\#F6F5F0\],
+html.dark .bg-\[\#F7F6F2\] {
+  background-color: #0b0e14 !important;
+}
+
+html.dark .bg-white {
+  background-color: #121822 !important;
+}
+
+html.dark .bg-\[\#EFECE4\] {
+  background-color: #192231 !important;
+}
+
+html.dark .bg-\[\#FAF9F5\],
+html.dark .bg-\[\#FBFBF9\],
+html.dark .bg-zinc-50,
+html.dark .bg-zinc-50\/60 {
+  background-color: #0e131c !important;
+}
+
+html.dark .bg-zinc-100 {
+  background-color: #1b2433 !important;
+}
+
+html.dark .bg-zinc-200 {
+  background-color: #243044 !important;
+}
+
+html.dark .bg-zinc-900 {
+  background-color: #1e293b !important;
+}
+
+/* Hover states */
+html.dark .hover\:bg-zinc-50:hover {
+  background-color: #192231 !important;
+}
+
+html.dark .hover\:bg-zinc-100:hover {
+  background-color: #243044 !important;
+}
+
+html.dark .hover\:bg-zinc-200:hover {
+  background-color: #2d3b52 !important;
+}
+
+html.dark .hover\:bg-zinc-800:hover {
+  background-color: #334155 !important;
+}
+
+/* Borders & Dividers */
+html.dark .border-zinc-900 {
+  border-color: #334155 !important;
+}
+
+html.dark .border-zinc-400 {
+  border-color: #3b4b63 !important;
+}
+
+html.dark .border-zinc-300 {
+  border-color: #253145 !important;
+}
+
+html.dark .border-zinc-200 {
+  border-color: #1e293b !important;
+}
+
+html.dark .divide-zinc-300 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #253145 !important;
+}
+
+html.dark .divide-zinc-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1c2535 !important;
+}
+
+/* Brutalist shadows adapted for dark depth */
+html.dark .shadow-\[4px_4px_0px_0px_rgba\(24\,24\,27\,1\)\] {
+  box-shadow: 4px 4px 0px 0px rgba(2, 6, 23, 0.92), 0 0 0 1px rgba(148, 163, 184, 0.06) !important;
+}
+
+html.dark .shadow-\[3px_3px_0px_0px_rgba\(24\,24\,27\,1\)\] {
+  box-shadow: 3px 3px 0px 0px rgba(2, 6, 23, 0.92), 0 0 0 1px rgba(148, 163, 184, 0.05) !important;
+}
+
+html.dark .shadow-\[2px_2px_0px_0px_rgba\(24\,24\,27\,1\)\] {
+  box-shadow: 2px 2px 0px 0px rgba(2, 6, 23, 0.92) !important;
+}
+
+/* Typography */
+html.dark .text-zinc-900 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-zinc-800 {
+  color: #e2e8f0 !important;
+}
+
+html.dark .text-zinc-700 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-zinc-600 {
+  color: #94a3b8 !important;
+}
+
+html.dark .text-zinc-500 {
+  color: #8494ab !important;
+}
+
+html.dark .text-zinc-400 {
+  color: #64748b !important;
+}
+
+/* Emerald (Bullish / Pass / Paper) */
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/70 {
+  background-color: rgba(16, 185, 129, 0.11) !important;
+}
+
+html.dark .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+}
+
+html.dark .bg-emerald-200 {
+  background-color: rgba(16, 185, 129, 0.22) !important;
+}
+
+html.dark .bg-emerald-300 {
+  background-color: #10b981 !important;
+  color: #052e16 !important;
+}
+
+html.dark .text-emerald-700,
+html.dark .text-emerald-800,
+html.dark .text-emerald-900,
+html.dark .text-emerald-950 {
+  color: #34d399 !important;
+}
+
+html.dark .bg-emerald-300.text-zinc-900 {
+  color: #042f2e !important;
+}
+
+html.dark .border-emerald-300,
+html.dark .border-emerald-400,
+html.dark .border-emerald-500,
+html.dark .border-emerald-600 {
+  border-color: rgba(16, 185, 129, 0.45) !important;
+}
+
+/* Rose (Bearish / Stop / Filtered) */
+html.dark .bg-rose-50,
+html.dark .bg-rose-50\/70 {
+  background-color: rgba(244, 63, 94, 0.12) !important;
+}
+
+html.dark .bg-rose-100 {
+  background-color: rgba(244, 63, 94, 0.18) !important;
+}
+
+html.dark .text-rose-700,
+html.dark .text-rose-800,
+html.dark .text-rose-900 {
+  color: #fb7185 !important;
+}
+
+html.dark .border-rose-300,
+html.dark .border-rose-500 {
+  border-color: rgba(244, 63, 94, 0.45) !important;
+}
+
+/* Amber (Signals / Sim / Scan) */
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/80 {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+}
+
+html.dark .hover\:bg-amber-100:hover,
+html.dark .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.2) !important;
+}
+
+html.dark .text-amber-600,
+html.dark .text-amber-700,
+html.dark .text-amber-900 {
+  color: #fbbf24 !important;
+}
+
+html.dark .border-amber-300,
+html.dark .border-amber-400 {
+  border-color: rgba(245, 158, 11, 0.45) !important;
+}
+
+/* Sky (Exit events) */
+html.dark .bg-sky-50 {
+  background-color: rgba(56, 189, 248, 0.12) !important;
+}
+
+html.dark .bg-sky-100 {
+  background-color: rgba(56, 189, 248, 0.18) !important;
+}
+
+html.dark .text-sky-900 {
+  color: #7dd3fc !important;
+}
+
+html.dark .border-sky-500,
+html.dark .border-sky-600 {
+  border-color: rgba(56, 189, 248, 0.45) !important;
+}
+
+/* Chart tabs & period selectors in Dark Mode */
+html.dark .chart-tab-btn,
+html.dark .chart-period-btn {
+  background: #121822;
+  border-color: #2c3a4f;
+  color: #94a3b8;
+}
+
+html.dark .chart-tab-btn:hover,
+html.dark .chart-period-btn:hover {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+html.dark .chart-tab-btn.active {
+  background: #10b981;
+  color: #042f2e;
+  border-color: #10b981;
+}
+
+html.dark .chart-period-btn.active {
+  background: #1e293b;
+  color: #34d399;
+  border-color: #34d399;
+}
+
+/* Dark Scrollbars */
+html.dark ::-webkit-scrollbar-track {
+  background: #0e131c;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #2b384d;
+  border-radius: 3px;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+
+/* X Sentiment / KOL Radar compact panel utilities */
+.sentiment-scroll-box {
+  max-height: 170px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.kol-cloud-box {
+  max-height: 92px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sentiment-input {
+  background: #ffffff;
+  color: #18181b;
+  border: 1px solid #a1a1aa;
+  padding: 2px 8px;
+  font-size: 11px;
+  outline: none;
+}
+
+.sentiment-input:focus {
+  border-color: #18181b;
+}
+
+html.dark .sentiment-input {
+  background: #0e131c;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+html.dark .sentiment-input:focus {
+  border-color: #10b981;
+}
+
+.regime-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-width: 1px;
+  border-style: solid;
+  padding: 0.25rem 0.625rem;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: help;
+}
+
+.regime-pill-on {
+  border-color: #059669;
+  background-color: #ecfdf5;
+  color: #065f46;
+}
+
+.regime-pill-neutral {
+  border-color: #d97706;
+  background-color: #fffbeb;
+  color: #92400e;
+}
+
+.regime-pill-off {
+  border-color: #e11d48;
+  background-color: #fff1f2;
+  color: #9f1239;
+}
+
+html.dark .regime-pill-on {
+  border-color: rgba(16, 185, 129, 0.55) !important;
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  color: #34d399 !important;
+}
+
+html.dark .regime-pill-neutral {
+  border-color: rgba(245, 158, 11, 0.55) !important;
+  background-color: rgba(245, 158, 11, 0.14) !important;
+  color: #fbbf24 !important;
+}
+
+html.dark .regime-pill-off {
+  border-color: rgba(244, 63, 94, 0.55) !important;
+  background-color: rgba(244, 63, 94, 0.16) !important;
+  color: #fb7185 !important;
+}
